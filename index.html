@@ -61,11 +61,44 @@ details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer
 #scan .sv{position:relative;flex:1;min-height:200px;overflow:hidden}#scan video{width:100%;height:100%;object-fit:cover;display:block}
 #scan .frame{position:absolute;inset:20% 8%;border:3px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.3);transition:border-color .15s}
 #scan .frame.hit{border-color:#4fb99f;border-width:6px}#scan .frame.miss{border-color:#e8756b;border-width:6px}
-#scan .torch{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:20px}
+#scan .torch,.torch{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:20px}
 #scan .sp{background:var(--card);color:var(--ink);padding:12px 16px;display:grid;gap:8px;max-height:52vh;overflow:auto;border-radius:14px 14px 0 0}
 #scan .row{grid-template-columns:1fr auto}#scs{font-size:15px;color:var(--ink);font-weight:600}
 .ghostbtn{display:block;text-align:center;border:1px dashed var(--g);color:var(--g);border-radius:6px;padding:8px;font-weight:600;cursor:pointer}
 .scanbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.torch{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;font-size:20px;z-index:2}
+textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;resize:vertical}
+input[type=checkbox]{width:auto;accent-color:var(--g)}
+button.big{padding:12px 18px;font-size:16px}
+.hero{--hc:#0f5c4d;background:var(--hc);background:linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 55%,#000));color:#fff;border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden;min-width:0}
+.hero::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero img,.hlogo{width:64px;height:64px;border-radius:14px;object-fit:cover;background:rgba(255,255,255,.95);flex:none;display:grid;place-items:center;font-size:32px}
+.hlogo.sm{width:52px;height:52px;background:var(--gs);font-size:26px}.hlogo.sm img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.hmain{min-width:0}.hero h1{margin:0;font-size:24px;line-height:1.25}.hero p{margin:2px 0 4px;opacity:.92}.hero small{opacity:.8;display:block}
+.hedit{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.2);color:#fff;padding:4px 10px;z-index:1}
+.notice{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:8px;padding:10px 14px;font-weight:600}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}.side{display:grid;gap:14px;min-width:0}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hero{padding:16px}.hero h1{font-size:21px}}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hscan{position:relative;height:230px;background:#141a18;border-radius:12px;overflow:hidden}
+.hscan video{width:100%;height:100%;object-fit:cover;display:none}.hscan.on video{display:block}
+.hscan .frame{position:absolute;inset:18% 8%;border:3px solid rgba(255,255,255,.85);border-radius:12px;display:none;transition:border-color .15s}.hscan.on .frame{display:block}
+.hscan .frame.hit{border-color:#4fb99f;border-width:6px}.hscan .frame.miss{border-color:#e8756b;border-width:6px}
+.hsoff{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#c9d3cf;padding:12px;background:radial-gradient(circle at 50% 40%,#22302b,#141a18)}.hscan.on .hsoff{display:none}
+.sline{display:flex;justify-content:space-between;align-items:center;gap:8px}#scs{font-weight:600;min-width:0}
+.mrow,.qtot{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.qtot{grid-template-columns:auto 1fr}#tot{font-size:18px}
+.qbtn{display:grid;grid-template-columns:1fr auto;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--gs);color:var(--g);border-radius:20px;padding:6px 12px;font-weight:600;font-size:14px;border:0}.chip small{opacity:.75;font-weight:500}
+.chip.warn{background:var(--rs);color:var(--r)}
+#rows:empty::before{content:'স্ক্যান করুন বা পণ্যের বোতাম চাপুন — এখানে তালিকা আসবে';display:block;color:var(--mute);font-size:13px;padding:12px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+.more summary{color:var(--g);font-weight:600;font-size:14px}.more .row{margin-top:8px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini div{background:var(--bg);border-radius:8px;padding:8px 10px}.mini small{display:block;color:var(--mute)}.mini b{font-size:18px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lwrap{max-width:440px;margin:5vh auto;padding:0 16px;display:grid;gap:12px}.lwrap .login{margin:0;max-width:none}.login h2{margin:0;font-size:18px}
+.lmsg{background:var(--rs);color:var(--r);border-radius:6px;padding:8px 10px;font-weight:600}
+.he{max-width:640px;margin:0 auto 20px}.he h3{margin-top:8px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.swb{width:38px;height:38px;border-radius:50%;padding:0;border:3px solid transparent}.swb.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.chk label{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:6px;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -94,13 +127,13 @@ function totals(){const income=sum(db.sales,s=>s.paid),exp=sum(db.expenses,e=>e.
 function loginView(){$('#app').innerHTML=`<div class="login"><h1>দোকান হিসাব</h1><div class="hint">স্টক, আয়-ব্যয়, বাকী ও ইনভয়েস এক জায়গায়</div>
 <select id="role"><option value="admin">অ্যাডমিন</option><option value="emp">কর্মচারী</option></select>
 <input id="u" placeholder="ইউজারনেম" autocomplete="username"><input id="p" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
-<button onclick="login()">লগইন</button><div class="hint">ডেমো: অ্যাডমিন → admin / admin123<br>কর্মচারী → emp / 1234</div></div>`}
+<button onclick="login()">লগইন</button></div>`}
 function login(){const u=$('#u').value.trim(),p=$('#p').value,r=$('#role').value;
  if(r=='admin'&&u=='admin'&&p=='admin123')me={u,role:'admin',name:'অ্যাডমিন'};
  else if(r=='emp'){const s=db.staff.find(x=>x.u==u&&x.p==p);if(s)me={u,role:'emp',name:s.name}}
  if(!me)return toast('ইউজারনেম বা পাসওয়ার্ড ভুল');tab=me.role=='admin'?'dash':'sale';shell()}
 const TABS={dash:'ড্যাশবোর্ড',stock:'স্টক',sale:'কাস্টমার ইনভয়েস',purchase:'ক্রয় ইনভয়েস',expense:'খরচ',due:'বাকী',staff:'কর্মচারী'};
-const allowed=()=>me.role=='admin'?Object.keys(TABS):['sale','repair','stock','due'];
+const allowed=()=>me.role=='admin'?Object.keys(TABS):['home','sale','repair','stock','due'];
 function shell(){$('#app').innerHTML=`<header><div><b>দোকান হিসাব</b><br><span>${me.role=='admin'?'অ্যাডমিন প্যানেল':'কর্মচারী প্যানেল'} · ${me.name}</span></div><div>${me.role=='admin'?'<button onclick="exportXlsx()">📥 Excel</button>':''}<button onclick="me=null;loginView()">লগআউট</button></div></header>
 <nav>${allowed().map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';cart=[];shell()">${TABS[t]}</button>`).join('')}</nav><main id="main"></main>`;
  rz=null;charts.forEach(c=>c.destroy());charts=[];if(tab=='sale'||tab=='purchase')cart=[{pid:'',qty:1,price:0}];
@@ -150,9 +183,9 @@ const inv=type=>{const S=type=='sale',L=S?db.sales:db.purchases;return`<div clas
 <div class="tw"><table><tr><th>পণ্য</th><th>পরিমাণ</th><th>দর</th><th>মোট</th></tr>${x.items.map(i=>`<tr><td>${i.name}</td><td>${n(i.qty)}</td><td>${M(i.price)}</td><td>${M(i.qty*i.price)}</td></tr>`).join('')}</table></div>
 <div class="hint">পরিশোধ ${M(x.paid)} · বাকী ${M(x.due)}${x.by?' · ইনপুট: '+x.by:''}</div><button onclick="showRcpt('${type}','${x.no}')">🧾 রসিদ ও QR দেখুন</button></details>`).join('')||'<div class="hint">এখনও কোনো ইনভয়েস নেই।</div>'}</div>`};
 VIEWS.sale=()=>inv('sale');VIEWS.purchase=()=>inv('purchase');
-function rows(){const S=tab=='sale';$('#rows').innerHTML=cart.map((c,i)=>`<div class="ir" style="margin-bottom:6px"><select onchange="pick(${i},this.value)"><option value="">পণ্য বাছুন</option>${db.products.map(p=>`<option value="${p.id}" ${p.id==c.pid?'selected':''}>${p.name}${S?` (স্টক ${n(p.qty)})`:''}</option>`).join('')}</select>
+function rows(){const S=tab!='purchase';$('#rows').innerHTML=cart.map((c,i)=>`<div class="ir" style="margin-bottom:6px"><select onchange="pick(${i},this.value)"><option value="">পণ্য বাছুন</option>${db.products.map(p=>`<option value="${p.id}" ${p.id==c.pid?'selected':''}>${p.name}${S?` (স্টক ${n(p.qty)})`:''}</option>`).join('')}</select>
 <input type="number" min="0" value="${c.qty}" oninput="cart[${i}].qty=+this.value;tots()" aria-label="পরিমাণ"><input type="number" min="0" value="${c.price}" oninput="cart[${i}].price=+this.value;tots()" aria-label="দর"><button class="del" onclick="cart.splice(${i},1);rows()">✕</button></div>`).join('');tots()}
-function pick(i,v){const p=db.products.find(x=>x.id==v);cart[i].pid=v;cart[i].price=p?(tab=='sale'?p.sell:p.buy):0;rows()}
+function pick(i,v){const p=db.products.find(x=>x.id==v);cart[i].pid=v;cart[i].price=p?(tab!='purchase'?p.sell:p.buy):0;rows()}
 const cartTotal=()=>sum(cart,c=>c.qty*c.price);
 const grand=()=>{const s=cartTotal(),x=+$('#tax').value||0;return s+Math.round(s*x)/100};
 function tots(){const t=grand(),pv=$('#paid').value,paid=pv===''?t:+pv;$('#tot').textContent='মোট: '+M(t);$('#dueL').textContent=t?'বাকী থাকবে: '+M(Math.max(t-paid,0)):''}
@@ -245,7 +278,7 @@ function inv2(type){const S=type=='sale',L=S?db.sales:db.purchases;return`<div c
 <div class="card"><h3>${S?'বিক্রয়':'ক্রয়'} ইনভয়েস তালিকা</h3>${[...L].reverse().map(x=>`<details><summary><b>${x.no}</b> · ${esc(x.party)} · ${x.date} · ${M(x.total)}${x.due?` <span class="low">(বাকী ${M(x.due)})</span>`:''}</summary>
 <div class="tw"><table><tr><th>পণ্য</th><th>পরিমাণ</th><th>দর</th><th>মোট</th></tr>${x.items.map(i=>`<tr><td>${esc(i.name)}${i.imei?`<br><small>IMEI: ${esc(i.imei)}</small>`:''}</td><td>${n(i.qty)}</td><td>${M(i.price)}</td><td>${M(i.qty*i.price)}</td></tr>`).join('')}</table></div>
 <div class="hint">পরিশোধ ${M(x.paid)} · বাকী ${M(x.due)}${db.pays.filter(p=>p.inv==x.no).map(p=>' · '+p.method+(p.trx?' ('+esc(p.trx)+')':'')).join('')}</div><button onclick="showRcpt('${type}','${x.no}')">🧾 রসিদ ও QR দেখুন</button></details>`).join('')||'<div class="hint">এখনও কোনো ইনভয়েস নেই।</div>'}</div>`}
-function rows(){const S=tab=='sale';$('#rows').innerHTML=cart.map((c,i)=>{const p=db.products.find(x=>x.id==c.pid);return`<div class="ir" style="margin-bottom:6px"><select onchange="pick(${i},this.value)"><option value="">পণ্য / সার্ভিস বাছুন</option>${db.products.map(q=>`<option value="${q.id}" ${q.id==c.pid?'selected':''}>${esc(q.name)}${S&&!isSvc(q)?` (স্টক ${n(q.qty)})`:''}</option>`).join('')}</select>
+function rows(){const S=tab!='purchase';$('#rows').innerHTML=cart.map((c,i)=>{const p=db.products.find(x=>x.id==c.pid);return`<div class="ir" style="margin-bottom:6px"><select onchange="pick(${i},this.value)"><option value="">পণ্য / সার্ভিস বাছুন</option>${db.products.map(q=>`<option value="${q.id}" ${q.id==c.pid?'selected':''}>${esc(q.name)}${S&&!isSvc(q)?` (স্টক ${n(q.qty)})`:''}</option>`).join('')}</select>
 <input type="number" min="0" value="${c.qty}" oninput="cart[${i}].qty=+this.value;tots()" aria-label="পরিমাণ"><input type="number" min="0" value="${c.price}" oninput="cart[${i}].price=+this.value;tots()" aria-label="দর"><button class="del" onclick="cart.splice(${i},1);rows()">✕</button>
 ${p&&S&&p.cat=='মোবাইল ফোন'?`<input style="grid-column:1/-1" placeholder="IMEI / সিরিয়াল নম্বর" value="${esc(c.imei||'')}" oninput="cart[${i}].imei=this.value">`:''}</div>`}).join('');tots()}
 function saveInv(type){const S=type=='sale',L=S?db.sales:db.purchases,pf=id=>db.products.find(x=>x.id==id),
@@ -350,29 +383,35 @@ ${gas?'<div class="ok">সব ডেটা আপনার Google Sheet-এ অ�
  document.body.appendChild(el)}
 
 /* ===== বারকোড স্ক্যানার (ক্যামেরা · ছবি · হ্যান্ড স্ক্যানার) ===== */
-const SC={mode:'',pid:null,stream:null,det:null,zx:null,timer:0,busy:false,last:'',lastT:0,ang:0,log:[],dirty:false};
+const SC={mode:'',pid:null,stream:null,det:null,zx:null,timer:0,busy:false,last:'',lastT:0,ang:0,log:[],dirty:false,root:null,inline:false,newBc:null};
 const ANG=[0,90,45,135,22,112,67,157];
 const MODE_L={sale:'বিক্রয়ে যোগ',purchase:'ক্রয়ে যোগ',stock:'স্টক যোগ',fill:'নতুন পণ্যের বারকোড',assign:'পণ্যে বারকোড সেট'};
 const bcList=p=>String(p.bc||'').split(/[,\s]+/).filter(Boolean);
 const byBc=c=>db.products.find(p=>bcList(p).includes(c));
-const scMsg=t=>{const e=$('#scs');if(e)e.textContent=t};
-function openScan(mode,pid){if($('#scan'))return;Object.assign(SC,{mode,pid:pid||null,log:[],last:'',ang:0});
+const sq=s=>SC.root&&SC.root.querySelector(s);
+const scEl=id=>sq('#'+id)||$('#'+id);
+const scMsg=t=>{const e=scEl('scs');if(e)e.textContent=t};
+function openScan(mode,pid){if(SC.stream)stopScan();Object.assign(SC,{mode,pid:pid||null,log:[],last:'',ang:0,inline:false});
  const multi=mode=='sale'||mode=='purchase'||mode=='stock',el=document.createElement('div');el.id='scan';
  el.innerHTML=`<div class="sv"><video playsinline muted></video><div class="frame"></div><button class="torch" hidden onclick="torch()">🔦</button></div>
 <div class="sp"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>📷 ${MODE_L[mode]}</b><button class="del" onclick="closeScan()">✕ বন্ধ</button></div>
 <div id="scs" class="hint">ক্যামেরা চালু হচ্ছে…</div>
 ${mode=='stock'||mode=='purchase'?`<label class="hint" style="display:flex;gap:8px;align-items:center">প্রতি স্ক্যানে পরিমাণ <input id="scq" type="number" min="1" value="1" style="width:80px"></label>`:''}
-<form class="row" onsubmit="event.preventDefault();const i=$('#scm');onCode(i.value.trim(),true);i.value='';i.focus()"><input id="scm" inputmode="numeric" autocomplete="off" placeholder="বারকোড টাইপ / হ্যান্ড স্ক্যানার"><button>যোগ</button></form>
+<form class="row" onsubmit="event.preventDefault();const i=this.querySelector('input');onCode(i.value.trim(),true);i.value='';i.focus()"><input inputmode="numeric" autocomplete="off" placeholder="বারকোড টাইপ / হ্যান্ড স্ক্যানার"><button>যোগ</button></form>
 <label class="ghostbtn">📸 ছবি তুলে স্ক্যান<input type="file" accept="image/*" capture="environment" hidden onchange="scanFile(this.files[0]);this.value=''"></label>
 <div id="sclog" class="hint"></div>${multi?'<div class="hint">একটার পর একটা পণ্য দেখান — যেকোনো কোণে ধরলেই চলবে। একই পণ্য আবার যোগ করতে বারকোড সরিয়ে আবার দেখান।</div>':''}</div>`;
- document.body.appendChild(el);startCam()}
-async function startCam(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'এই ব্রাউজারে ক্যামেরা নেই'};
-  SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-  const v=$('#scan video');if(!v){SC.stream.getTracks().forEach(t=>t.stop());return}v.srcObject=SC.stream;await v.play();
-  try{const tr=SC.stream.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.torch)$('#scan .torch').hidden=false;
+ document.body.appendChild(el);SC.root=el;startCam()}
+function startInline(){if(SC.stream)return;const r=$('#hscan');if(!r)return;Object.assign(SC,{mode:'sale',pid:null,last:'',ang:0,root:r,inline:true});
+ r.classList.add('on');const b=$('#hsstop');if(b)b.hidden=false;scMsg('ক্যামেরা চালু হচ্ছে…');startCam()}
+async function startCam(){const root=SC.root;try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'এই ব্রাউজারে ক্যামেরা নেই'};
+  const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  const v=sq('video');if(!v||SC.root!==root||!root.isConnected){st.getTracks().forEach(t=>t.stop());return}SC.stream=st;v.srcObject=st;await v.play();
+  try{const tr=st.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.torch)sq('.torch').hidden=false;
    if(cp&&cp.focusMode&&cp.focusMode.includes('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch(e){}
-  scMsg('ডিকোডার প্রস্তুত হচ্ছে…');try{await initDecoder()}catch(e){return scMsg(e.message+' — চাইলে নিচে বারকোড টাইপ করুন।')}scMsg('বারকোড ফ্রেমের ভেতরে ধরুন');loop()
- }catch(e){scMsg('ক্যামেরা চালু হয়নি ('+(e&&(e.message||e.name)||e)+')। ব্রাউজারে ক্যামেরার অনুমতি দিন, অথবা "ছবি তুলে স্ক্যান" / টাইপ ব্যবহার করুন।')}}
+  scMsg('ডিকোডার প্রস্তুত হচ্ছে…');try{await initDecoder()}catch(e){return scMsg(e.message+' — চাইলে বারকোড টাইপ করুন।')}
+  scMsg('বারকোড ফ্রেমের ভেতরে ধরুন — যেকোনো কোণে');loop()
+ }catch(e){if(SC.inline){SC.root.classList.remove('on');const b=$('#hsstop');if(b)b.hidden=true;SC.root=null;SC.inline=false}
+  scMsg('ক্যামেরা চালু হয়নি ('+(e&&(e.message||e.name)||e)+')। ব্রাউজারে ক্যামেরার অনুমতি দিন, অথবা বারকোড টাইপ করুন।')}}
 let TORCH=false;function torch(){TORCH=!TORCH;try{SC.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:TORCH}]})}catch(e){}}
 async function initDecoder(){if(SC.det||SC.zx)return;
  if('BarcodeDetector' in window){try{const sup=await BarcodeDetector.getSupportedFormats(),want=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code','data_matrix'].filter(f=>sup.includes(f));
@@ -388,20 +427,25 @@ function rotDraw(src,w,h,a,max){const k=Math.min(1,max/Math.max(w,h)),W=w*k,H=h*
 async function decodeAt(src,w,h,a,max){const c=rotDraw(src,w,h,a,max);
  if(SC.det){const r=await SC.det.detect(c);return r.length?r[0].rawValue:null}
  try{const Z=ZXing;return SC.zx.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch(e){return null}finally{try{SC.zx&&SC.zx.reset()}catch(e){}}}
-async function loop(){const v=$('#scan video');if(!v||!SC.stream)return;
+async function loop(){const v=sq('video');if(!SC.stream)return;if(!v||!v.isConnected)return stopScan();
  if(!SC.busy&&v.readyState>=2&&v.videoWidth){SC.busy=true;const a=ANG[SC.ang++%ANG.length];
-  try{const t=await decodeAt(v,v.videoWidth,v.videoHeight,a,a%90?900:1100);if(t)onCode(String(t).trim())}catch(e){}SC.busy=false}
+  try{const t=await decodeAt(v,v.videoWidth,v.videoHeight,a,a%90?900:1100);if(t&&SC.stream)onCode(String(t).trim())}catch(e){}SC.busy=false}
  SC.timer=setTimeout(loop,SC.det?80:120)}
 async function scanFile(f){if(!f)return;scMsg('ছবি থেকে বারকোড খোঁজা হচ্ছে…');try{await initDecoder()}catch(e){return scMsg(e.message)}
  const img=new Image(),u=URL.createObjectURL(f);img.src=u;try{await img.decode()}catch(e){URL.revokeObjectURL(u);return scMsg('ছবি খোলা যায়নি')}
  for(const max of [1600,1000,700])for(const a of ANG){let t=null;try{t=await decodeAt(img,img.naturalWidth,img.naturalHeight,a,max)}catch(e){}if(t){URL.revokeObjectURL(u);return onCode(String(t).trim(),true)}}
  URL.revokeObjectURL(u);scMsg('ছবিতে বারকোড পাওয়া যায়নি — কাছ থেকে, আলোতে, ঝাপসা ছাড়া ছবি তুলুন');beep(false)}
-function onCode(c,force){if(!c)return;const now=Date.now();
+function onCode(c,force){if(!c)return;const now=Date.now();bump();
  if(!force&&c==SC.last&&now-SC.lastT<1300){SC.lastT=now;return}SC.last=c;SC.lastT=now;
- const r=handleCode(c,SC.mode);beep(r.ok);const f=$('#scan .frame');if(f){f.className='frame '+(r.ok?'hit':'miss');setTimeout(()=>f.className='frame',400)}
- scMsg(r.msg);SC.log.unshift((r.ok?'✅ ':'⚠ ')+r.msg);SC.log=SC.log.slice(0,6);const l=$('#sclog');if(l)l.innerHTML=SC.log.map(esc).join('<br>');
- if(r.close)setTimeout(closeScan,r.ok?350:0)}
-function handleCode(c,mode){const p=byBc(c),qe=$('#scq'),q=Math.max(1,+(qe&&qe.value)||1),ad=me&&me.role=='admin';
+ const r=handleCode(c,SC.mode||(tab=='purchase'?'purchase':'sale'));beep(r.ok);const f=sq('.frame');if(f){f.className='frame '+(r.ok?'hit':'miss');setTimeout(()=>f.className='frame',400)}
+ scMsg(r.msg);SC.log.unshift((r.ok?'✅ ':'⚠ ')+r.msg);SC.log=SC.log.slice(0,6);const l=scEl('sclog');if(l)l.innerHTML=SC.log.map(esc).join('<br>');
+ if(r.close&&!SC.inline)setTimeout(closeScan,r.ok?350:0)}
+function addToCart(p,mode,q){const S=mode=='sale',add=S?1:q,inCart=sum(cart.filter(x=>x.pid==p.id),x=>x.qty);
+ if(S&&!isSvc(p)&&inCart+add>p.qty)return{ok:false,msg:p.name+' — স্টকে আর নেই (স্টক '+n(p.qty)+')'};
+ const ph=S&&p.cat=='মোবাইল ফোন',ex=!ph&&cart.find(x=>x.pid==p.id),price=S?p.sell:p.buy;
+ if(ex)ex.qty+=add;else{const b=cart.find(x=>!x.pid),it={pid:p.id,qty:add,price};b?Object.assign(b,it):cart.push(it)}
+ if($('#rows'))rows();return{ok:true,msg:p.name+' যোগ হয়েছে ('+M(price)+')'+($('#tax')?' · মোট '+M(grand()):'')}}
+function handleCode(c,mode){const p=byBc(c),qe=scEl('scq'),q=Math.max(1,+(qe&&qe.value)||1),ad=me&&me.role=='admin';
  if(mode=='fill'){const e=$('#pbc');if(e)e.value=c;return{ok:true,msg:'বারকোড বসানো হয়েছে: '+c,close:true}}
  if(mode=='assign'){const t=db.products.find(x=>x.id==SC.pid);if(!t)return{ok:false,msg:'পণ্য পাওয়া যায়নি',close:true};if(p&&p!==t)return{ok:false,msg:c+' আগে থেকেই "'+p.name+'" পণ্যে আছে'};
   t.bc=c;save();SC.dirty=true;return{ok:true,msg:t.name+' — বারকোড সেট: '+c,close:true}}
@@ -409,25 +453,106 @@ function handleCode(c,mode){const p=byBc(c),qe=$('#scq'),q=Math.max(1,+(qe&&qe.v
   return{ok:false,msg:c+' — এই বারকোডের কোনো পণ্য নেই।'+(ad?' স্টক পেজে পণ্যের সাথে বারকোড যোগ করুন।':'')}}
  if(mode=='stock'){if(!ad)return{ok:false,msg:'স্টক যোগ শুধু অ্যাডমিন করতে পারবেন'};if(isSvc(p))return{ok:false,msg:p.name+' সার্ভিস — স্টক গণনা হয় না'};
   p.qty+=q;save();SC.dirty=true;return{ok:true,msg:p.name+' +'+n(q)+' → এখন স্টক '+n(p.qty)}}
- const S=mode=='sale',add=S?1:q,inCart=sum(cart.filter(x=>x.pid==p.id),x=>x.qty);
- if(S&&!isSvc(p)&&inCart+add>p.qty)return{ok:false,msg:p.name+' — স্টকে আর নেই (স্টক '+n(p.qty)+')'};
- const ph=S&&p.cat=='মোবাইল ফোন',ex=!ph&&cart.find(x=>x.pid==p.id),price=S?p.sell:p.buy;
- if(ex)ex.qty+=add;else{const b=cart.find(x=>!x.pid),it={pid:p.id,qty:add,price};b?Object.assign(b,it):cart.push(it)}
- if($('#rows'))rows();return{ok:true,msg:p.name+' যোগ হয়েছে ('+M(price)+')'+($('#tax')?' · মোট '+M(grand()):'')}}
-function closeScan(){clearTimeout(SC.timer);if(SC.stream)SC.stream.getTracks().forEach(t=>t.stop());SC.stream=null;TORCH=false;SC.busy=false;
- const e=$('#scan');if(e)e.remove();if(SC.dirty){SC.dirty=false;shell()}
+ return addToCart(p,mode,q)}
+function stopScan(){clearTimeout(SC.timer);if(SC.stream)SC.stream.getTracks().forEach(t=>t.stop());SC.stream=null;TORCH=false;SC.busy=false;
+ const r=SC.root;if(r){if(SC.inline){r.classList.remove('on');const v=r.querySelector('video');if(v)v.srcObject=null;const t=r.querySelector('.torch');if(t)t.hidden=true;const b=$('#hsstop');if(b)b.hidden=true;scMsg('স্ক্যানার বন্ধ')}else r.remove()}
+ SC.root=null;SC.inline=false;SC.mode='';
+ if(SC.dirty){SC.dirty=false;shell()}
  if(SC.newBc){const c=SC.newBc;SC.newBc=null;if(tab!='stock'){tab='stock';cart=[];shell()}const b=$('#pbc');if(b){b.value=c;$('#pn').focus();b.scrollIntoView({block:'center'})}toast('নতুন পণ্যের নাম, দাম ও স্টক দিন')}}
+const closeScan=()=>stopScan();
 let AC;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?1600:320;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(ok?.08:.25))}catch(e){}
  try{navigator.vibrate&&navigator.vibrate(ok?50:[90,60,90])}catch(e){}}
 function setBc(id,v){const p=db.products.find(x=>x.id==id),c=v.trim(),o=c&&bcList({bc:c}).map(byBc).find(x=>x&&x!==p);if(o){toast('এই বারকোড "'+o.name+'" পণ্যে আছে');return shell()}p.bc=c;save();toast('বারকোড আপডেট হয়েছে')}
 /* USB/ব্লুটুথ হ্যান্ড স্ক্যানার: দ্রুত টাইপ + Enter */
 let KB='',KBT=0;document.addEventListener('keydown',e=>{const t=e.target;if(!me||/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const now=Date.now();
  if(e.key=='Enter'){const c=KB.trim();KB='';if(c.length<4||now-KBT>120)return;e.preventDefault();
-  if($('#scan'))return onCode(c,true);const mode=tab=='sale'||tab=='purchase'?tab:tab=='stock'&&me.role=='admin'?'stock':null;if(!mode)return;
-  const r=handleCode(c,mode);beep(r.ok);toast(r.msg);if(SC.dirty||SC.newBc)closeScan();return}
+  if(SC.stream)return onCode(c,true);const mode=tab=='sale'||tab=='home'?'sale':tab=='purchase'?'purchase':tab=='stock'&&me.role=='admin'?'stock':null;if(!mode)return;
+  const r=handleCode(c,mode);beep(r.ok);toast(r.msg);if(tab=='home')scMsg(r.msg);if(SC.dirty||SC.newBc)stopScan();return}
  if(e.key.length==1){if(now-KBT>80)KB='';KB+=e.key;KBT=now}});
 
-loginView();
+/* ===== হোম পেজ (অ্যাডমিন এডিট করতে পারবেন) ===== */
+const HOME_D={tagline:'মোবাইল, এক্সেসরিজ, রিচার্জ ও সার্ভিস — সব এক জায়গায়',welcome:'স্ক্যানার চালু করে পণ্যের বারকোড দেখান',notice:'',hours:'',color:'#0f5c4d',logo:'',quick:[],showStats:true,showLow:true,showRepair:true};
+const HCOL=['#0f5c4d','#1d4e89','#5b3a8c','#a3342b','#b8650f','#0e7490','#9d174d','#27272a'];
+const H=()=>Object.assign({},HOME_D,db.home||{});
+const heroHtml=(h,s,edit)=>`<section class="hero" style="--hc:${h.color}">${h.logo?`<img src="${h.logo}" alt="লোগো">`:'<div class="hlogo">🏪</div>'}<div class="hmain"><h1>${esc(s.name)}</h1>${h.tagline?`<p>${esc(h.tagline)}</p>`:''}<small>${[s.addr,s.phone,h.hours].filter(x=>x&&!/^(দোকানের ঠিকানা|মোবাইল নম্বর)$/.test(x)).map(esc).join(' · ')}</small></div>${edit?'<button class="hedit" onclick="homeEdit()">✏️ এডিট</button>':''}</section>${h.notice?`<div class="notice">📢 ${esc(h.notice)}</div>`:''}`;
+(()=>{const o={...TABS};Object.keys(TABS).forEach(k=>delete TABS[k]);Object.assign(TABS,{home:'🏠 হোম'},o)})();
+VIEWS.home=()=>{const h=H(),s=db.shop||SHOP,ad=me.role=='admin',td=today(),ts=db.sales.filter(x=>x.date==td),my=ad?ts:ts.filter(x=>x.by==me.u),
+ low=db.products.filter(p=>!isSvc(p)&&p.qty<=5),pend=(db.repairs||[]).filter(j=>j.st!=RS[RS.length-1]),qp=h.quick.map(id=>db.products.find(p=>p.id==id)).filter(Boolean),
+ last=[...db.sales].reverse().find(x=>x.date==td&&x.by==me.u),hr=new Date().getHours(),gr=hr<12?'শুভ সকাল':hr<17?'শুভ দুপুর':'শুভ সন্ধ্যা';
+ return heroHtml(h,s,ad)+`<div class="hgrid"><div class="card qs"><div class="qhead"><h3>⚡ দ্রুত বিক্রয়</h3><span class="hint">${gr}, ${esc(me.name)}</span></div>
+<div id="hscan" class="hscan"><video playsinline muted></video><div class="frame"></div><button class="torch" hidden onclick="torch()">🔦</button>
+<div class="hsoff"><button class="big" onclick="startInline()">📷 স্ক্যানার চালু করুন</button><small>যেকোনো কোণে বারকোড ধরলেই বিক্রয়ে যোগ হবে</small></div></div>
+<div class="sline"><div id="scs">${esc(h.welcome)}</div><button class="ghost" id="hsstop" hidden onclick="stopScan()">⏹ বন্ধ</button></div>
+<form class="mrow" onsubmit="event.preventDefault();const i=this.querySelector('input');homeCode(i.value.trim());i.value=''"><input inputmode="numeric" autocomplete="off" placeholder="বারকোড টাইপ করুন"><button>যোগ</button></form>
+${qp.length?`<div class="chips">${qp.map(p=>`<button class="chip" onclick="quickAdd(${p.id})">${esc(p.name)} <small>${M(p.sell)}</small></button>`).join('')}</div>`:''}
+<div id="rows"></div>
+<div class="qtot"><b id="tot">মোট: ৳০</b><input id="paid" type="number" placeholder="পরিশোধ (খালি = পুরো)" oninput="tots()"></div>
+<div id="dueL" class="hint"></div>
+<details class="more"><summary>কাস্টমার ও পেমেন্ট মাধ্যম</summary><div class="row"><input id="party" placeholder="কাস্টমার (খালি = নগদ কাস্টমার)"><input id="ph" placeholder="মোবাইল (ঐচ্ছিক)"></div><div class="row"><select id="pm">${pmOpts()}</select><input id="trx" placeholder="TrxID (অনলাইন পেমেন্টে)"></div></details>
+<input id="tax" type="hidden" value=""><input id="dt" type="hidden" value="${td}">
+<div class="qbtn"><button class="big" onclick="saveInv('sale')">✅ বিক্রয় সম্পন্ন</button><button class="ghost" onclick="cart=[];rows()">খালি</button></div>
+${last?`<button class="ghost" onclick="showRcpt('sale','${last.no}')">🧾 শেষ রসিদ ${last.no} · ${M(last.total)}</button>`:''}</div>
+<div class="side">${h.showStats?`<div class="card"><h3>📊 ${ad?'আজকের হিসাব':'আমার আজকের বিক্রয়'}</h3><div class="mini"><div><small>বিক্রয়</small><b>${M(sum(my,x=>x.total))}</b></div><div><small>ইনভয়েস</small><b>${n(my.length)}</b></div><div><small>প্রাপ্তি</small><b>${M(sum(my,x=>x.paid))}</b></div><div><small>বাকী</small><b class="${sum(my,x=>x.due)?'low':''}">${M(sum(my,x=>x.due))}</b></div></div></div>`:''}
+${h.showLow?`<div class="card"><h3>⚠ কম স্টক <span class="hint">(${n(low.length)})</span></h3>${low.length?`<div class="chips">${low.slice(0,10).map(p=>`<span class="chip warn">${esc(p.name)} · ${n(p.qty)}</span>`).join('')}</div>`:'<div class="hint">সব পণ্যের যথেষ্ট স্টক আছে 👍</div>'}</div>`:''}
+${h.showRepair&&allowed().includes('repair')?`<div class="card"><h3>🔧 চলমান মেরামত জব <span class="hint">(${n(pend.length)})</span></h3>${pend.slice(-4).reverse().map(j=>`<div class="hint">${j.no} · ${esc(j.cust)} · ${esc(j.dev)} — <b>${esc(j.st)}</b></div>`).join('')||'<div class="hint">কোনো চলমান জব নেই।</div>'}</div>`:''}
+<div class="card"><h3>শর্টকাট</h3><div class="sc">${allowed().filter(t=>t!='home').map(t=>`<button class="ghost" onclick="tab='${t}';cart=[];shell()">${TABS[t]}</button>`).join('')}</div></div></div></div>`};
+function homeCode(v){if(!v)return;bump();const r=handleCode(v,'sale');beep(r.ok);scMsg(r.msg)}
+function quickAdd(id){bump();const p=db.products.find(x=>x.id==id);if(!p)return;const r=addToCart(p,'sale',1);beep(r.ok);scMsg(r.msg);if(!r.ok)toast(r.msg)}
+let HE={};
+function homeEdit(){const h=H(),s=db.shop||SHOP,el=document.createElement('div');el.id='rcpt';HE={logo:h.logo,color:h.color};
+ el.innerHTML=`<div class="rbar"><button onclick="this.closest('#rcpt').remove()">← বাতিল</button><b>হোম পেজ এডিট</b></div><div class="card he">
+<h3>দোকানের তথ্য</h3><div class="row"><input id="hn" value="${esc(s.name)}" placeholder="দোকানের নাম"><input id="hph" value="${esc(s.phone)}" placeholder="মোবাইল"></div>
+<input id="had" value="${esc(s.addr)}" placeholder="ঠিকানা"><input id="hhr" value="${esc(h.hours)}" placeholder="খোলার সময় (যেমন সকাল ৯টা – রাত ১০টা)">
+<h3>লোগো</h3><div style="display:flex;gap:10px;align-items:center"><div id="hlp" class="hlogo sm">${h.logo?`<img src="${h.logo}" alt="">`:'🏪'}</div><label class="ghostbtn" style="flex:1">ছবি বাছুন<input type="file" accept="image/*" hidden onchange="heLogo(this.files[0])"></label><button class="del" onclick="HE.logo='';$('#hlp').innerHTML='🏪'">মুছুন</button></div>
+<h3>লেখা</h3><label class="hint">ট্যাগলাইন</label><input id="htg" value="${esc(h.tagline)}"><label class="hint">স্বাগত বার্তা (স্ক্যানারের নিচে)</label><input id="hwl" value="${esc(h.welcome)}">
+<label class="hint">নোটিশ / অফার (খালি রাখলে দেখাবে না)</label><textarea id="hnt" rows="2">${esc(h.notice)}</textarea>
+<h3>ব্যানারের রং</h3><div class="sw">${HCOL.map(c=>`<button type="button" class="swb${c==h.color?' on':''}" style="background:${c}" aria-label="রং ${c}" onclick="HE.color='${c}';document.querySelectorAll('.swb').forEach(b=>b.classList.toggle('on',b==this))"></button>`).join('')}</div>
+<h3>দ্রুত বিক্রয়ের পণ্য বোতাম</h3><div class="hint">বারকোড নেই বা বেশি বিক্রি হয় এমন পণ্য বাছুন — হোমে এক চাপে বিক্রয়ে যোগ হবে।</div>
+<div class="chk" id="hq">${db.products.map(p=>`<label><input type="checkbox" value="${p.id}" ${h.quick.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('')||'<div class="hint">আগে স্টকে পণ্য যোগ করুন।</div>'}</div>
+<h3>হোমে কী দেখাবে</h3><div class="chk"><label><input type="checkbox" id="hs1" ${h.showStats?'checked':''}> আজকের হিসাব</label><label><input type="checkbox" id="hs2" ${h.showLow?'checked':''}> কম স্টকের তালিকা</label><label><input type="checkbox" id="hs3" ${h.showRepair?'checked':''}> চলমান মেরামত জব</label></div>
+<button class="big" onclick="heSave()">💾 সংরক্ষণ করুন</button><button class="ghost" onclick="HE={logo:'',color:HOME_D.color};db.home=null;heSaveRaw()">ডিফল্টে ফেরত নিন</button></div>`;
+ document.body.appendChild(el)}
+function heLogo(f){if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);HE.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);$('#hlp').innerHTML=`<img src="${HE.logo}" alt="">`};img.onerror=()=>toast('ছবি খোলা যায়নি');img.src=u}
+function heSave(){db.shop=Object.assign({},db.shop||SHOP,{name:$('#hn').value.trim()||SHOP.name,addr:$('#had').value.trim(),phone:$('#hph').value.trim()});
+ db.home={tagline:$('#htg').value.trim(),welcome:$('#hwl').value.trim()||HOME_D.welcome,notice:$('#hnt').value.trim(),hours:$('#hhr').value.trim(),color:HE.color,logo:HE.logo,
+  quick:[...document.querySelectorAll('#hq input:checked')].map(i=>+i.value),showStats:$('#hs1').checked,showLow:$('#hs2').checked,showRepair:$('#hs3').checked};heSaveRaw()}
+function heSaveRaw(){save();const e=$('#rcpt');if(e)e.remove();tab='home';shell();toast('হোম পেজ আপডেট হয়েছে')}
+
+/* ===== লগইন, সেশন (রিফ্রেশে আগের জায়গায়) ও ১০ মিনিট নিষ্ক্রিয়তায় অটো লগআউট ===== */
+const SKEY='dokan_sess',DKEY='dokan_draft',IDLE=10*60*1000;let LAST=Date.now(),LASTW=0,WARNED=false;
+function saveSess(){if(!me)return;LASTW=Date.now();try{localStorage.setItem(SKEY,JSON.stringify({me,tab,t:LAST}))}catch(e){}}
+function bump(){if(!me)return;const now=Date.now();if(now-LAST>IDLE)return logout('১০ মিনিট নিষ্ক্রিয় থাকায় লগআউট হয়েছে');LAST=now;WARNED=false;if(now-LASTW>5000)saveSess()}
+function checkIdle(){if(!me)return;const idle=Date.now()-LAST;if(idle>IDLE)return logout('১০ মিনিট নিষ্ক্রিয় থাকায় লগআউট হয়েছে');if(idle>IDLE-60000&&!WARNED){WARNED=true;toast('১ মিনিট পর অটো লগআউট হবে — স্ক্রিনে চাপ দিন')}}
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,bump,{capture:true,passive:true}));
+setInterval(checkIdle,15000);
+function saveDraft(){if(!me)return;try{const v=id=>{const e=$('#'+id);return e?e.value:''};sessionStorage.setItem(DKEY,JSON.stringify({tab,cart,party:v('party'),ph:v('ph'),paid:v('paid'),pm:v('pm'),trx:v('trx'),y:scrollY}))}catch(e){}saveSess()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')saveDraft();else checkIdle()});
+addEventListener('pagehide',saveDraft);addEventListener('beforeunload',saveDraft);
+function restoreDraft(){let d=null;try{d=JSON.parse(sessionStorage.getItem(DKEY))}catch(e){}if(!d||d.tab!=tab)return;
+ if(['sale','purchase','home'].includes(tab)&&Array.isArray(d.cart)&&d.cart.some(c=>c.pid)){cart=d.cart.filter(c=>!c.pid||db.products.some(p=>p.id==c.pid));
+  ['party','ph','paid','pm','trx'].forEach(k=>{const e=$('#'+k);if(e&&d[k])e.value=d[k]});const m=$('.more');if(m&&(d.party||d.ph||d.trx))m.open=true;rows()}
+ requestAnimationFrame(()=>scrollTo(0,d.y||0))}
+function logout(msg){stopScan();document.querySelectorAll('#rcpt,#scan').forEach(e=>e.remove());me=null;cart=[];
+ try{localStorage.removeItem(SKEY);sessionStorage.removeItem(DKEY)}catch(e){}loginView(msg)}
+function loginView(msg){const h=H(),s=db.shop||SHOP;$('#app').innerHTML=`<div class="lwrap">${heroHtml(h,s,false)}<div class="login">
+${msg?`<div class="lmsg">${esc(msg)}</div>`:''}<h2>লগইন</h2>
+<select id="role"><option value="admin">অ্যাডমিন</option><option value="emp">কর্মচারী</option></select>
+<input id="u" placeholder="ইউজারনেম" autocomplete="username"><input id="p" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
+<button onclick="login()">লগইন</button></div></div>`}
+function login(){const u=$('#u').value.trim(),p=$('#p').value,r=$('#role').value;
+ if(r=='admin'&&u=='admin'&&p=='admin123')me={u,role:'admin',name:'অ্যাডমিন'};
+ else if(r=='emp'){const s=db.staff.find(x=>x.u==u&&x.p==p);if(s)me={u,role:'emp',name:s.name}}
+ if(!me)return toast('ইউজারনেম বা পাসওয়ার্ড ভুল');LAST=Date.now();WARNED=false;tab='home';shell()}
+function shell(){const resume=SC.inline&&!!SC.stream;if(SC.stream)stopScan();if(!allowed().includes(tab)||!VIEWS[tab])tab='home';const s=db.shop||SHOP;
+ $('#app').innerHTML=`<header><div><b>${esc(s.name)}</b><br><span>${me.role=='admin'?'অ্যাডমিন প্যানেল':'কর্মচারী প্যানেল'} · ${esc(me.name)}</span></div><div>${me.role=='admin'?'<button onclick="exportXlsx()">📥 Excel</button>':''}<button onclick="logout()">লগআউট</button></div></header>
+<nav>${allowed().map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';cart=[];shell()">${TABS[t]}</button>`).join('')}</nav><main id="main"></main>`;
+ rz=null;charts.forEach(c=>c.destroy());charts=[];if(tab=='sale'||tab=='purchase')cart=[{pid:'',qty:1,price:0}];if(tab=='home'||!['sale','purchase'].includes(tab))cart=[];
+ $('#main').innerHTML=VIEWS[tab]();if(tab=='dash')drawCharts();if($('#rows'))rows();saveSess();if(resume&&tab=='home')startInline()}
+(function boot(){let s=null;try{s=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+ const ok=s&&s.me&&Date.now()-s.t<IDLE&&(s.me.role=='admin'||db.staff.some(x=>x.u==s.me.u));
+ if(!ok){try{localStorage.removeItem(SKEY)}catch(e){}return loginView(s&&s.me?'১০ মিনিট নিষ্ক্রিয় থাকায় লগআউট হয়েছে':'')}
+ me=s.me;tab=s.tab||'home';LAST=Date.now();shell();restoreDraft()})();
+
 </script>
 </body>
-</html>
+</html
