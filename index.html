@@ -318,7 +318,14 @@ function setRep(id,v){db.repairs.find(j=>j.id==id).st=v;save();toast('অবস�
 function shopCard(){const s=db.shop||SHOP;return`<div class="card"><h3>দোকানের তথ্য ও পেমেন্ট নম্বর (রসিদে দেখাবে)</h3><div class="row"><input id="shn" value="${esc(s.name)}" placeholder="দোকানের নাম"><input id="sha" value="${esc(s.addr)}" placeholder="ঠিকানা"><input id="shp" value="${esc(s.phone)}" placeholder="মোবাইল"></div><div class="row"><input id="shb" value="${esc(s.bkash||'')}" placeholder="bKash নম্বর"><input id="shg" value="${esc(s.nagad||'')}" placeholder="Nagad নম্বর"><input id="shr" value="${esc(s.rocket||'')}" placeholder="Rocket নম্বর"></div><button onclick="saveShop()">সংরক্ষণ</button></div>`}
 function saveShop(){db.shop={name:$('#shn').value.trim()||SHOP.name,addr:$('#sha').value.trim(),phone:$('#shp').value.trim(),bkash:$('#shb').value.trim(),nagad:$('#shg').value.trim(),rocket:$('#shr').value.trim()};save();toast('দোকানের তথ্য সংরক্ষিত')}
 const resetCard=()=>`<div class="card"><h3>নতুন করে শুরু করুন</h3><div class="hint">মুছে ফেলার আগে ওপরের 📥 Excel বাটনে ব্যাকআপ নিন। মুছলে আর ফেরানো যাবে না।</div>${rz?`<div class="low">${rz=='tx'?'সব ইনভয়েস, খরচ, পেমেন্ট ও মেরামত জব মুছে যাবে। পণ্য ও স্টক থাকবে।':'সব পণ্য, স্টক ও লেনদেন মুছে যাবে। দোকানের তথ্য ও কর্মচারী থাকবে।'} নিশ্চিত?</div><div class="row"><button class="del" onclick="doReset()">হ্যাঁ, মুছে ফেলুন</button><button class="ghost" onclick="shell()">বাতিল</button></div>`:`<div class="row"><button class="ghost" onclick="askReset('tx')">লেনদেন মুছুন (স্টক থাকবে)</button><button class="del" onclick="askReset('all')">সব মুছে নতুন শুরু</button></div>`}</div>`;
-VIEWS.settings=()=>shopCard()+resetCard();
+VIEWS.settings=()=>{const a=soundCfg();return shopCard()+`<div class="card"><h3>বারকোড স্ক্যান সাউন্ড</h3>
+<label style="display:flex;gap:8px;align-items:center"><input id="scanSoundOn" type="checkbox" ${a.enabled?'checked':''}> স্ক্যানের সময় সাউন্ড চালু রাখুন</label>
+<label for="scanVol">সাউন্ডের ভলিউম: <b id="scanVolVal">${a.volume}%</b></label>
+<input id="scanVol" type="range" min="0" max="100" step="5" value="${a.volume}" oninput="$('#scanVolVal').textContent=this.value+'%'">
+<label for="scanTone">সাউন্ডের ধরন</label>
+<select id="scanTone"><option value="classic" ${a.tone==='classic'?'selected':''}>ক্লাসিক বিপ</option><option value="digital" ${a.tone==='digital'?'selected':''}>ডিজিটাল ডাবল বিপ</option><option value="bell" ${a.tone==='bell'?'selected':''}>বেল টোন</option><option value="soft" ${a.tone==='soft'?'selected':''}>সফট টোন</option></select>
+<div class="row"><button onclick="saveScanSound()">সেটিংস সংরক্ষণ</button><button class="ghost" onclick="previewScanSound()">🔊 টেস্ট সাউন্ড</button></div>
+<div class="hint">ভলিউম ও সাউন্ডের ধরন পরিবর্তন করলে ক্যামেরা এবং হ্যান্ড স্ক্যানার—দুই ক্ষেত্রেই প্রযোজ্য হবে।</div></div>`+resetCard()};
 function askReset(k){rz=k;$('#main').innerHTML=VIEWS.settings()}
 function doReset(){if(rz=='tx'){['sales','purchases','expenses','pays','repairs'].forEach(k=>db[k]=[])}else{db={...freshDb(false),staff:db.staff,shop:db.shop}}
  rz=null;save();toast('নতুন করে শুরু হয়েছে');tab='dash';shell()}
@@ -460,8 +467,40 @@ function stopScan(){clearTimeout(SC.timer);if(SC.stream)SC.stream.getTracks().fo
  if(SC.dirty){SC.dirty=false;shell()}
  if(SC.newBc){const c=SC.newBc;SC.newBc=null;if(tab!='stock'){tab='stock';cart=[];shell()}const b=$('#pbc');if(b){b.value=c;$('#pn').focus();b.scrollIntoView({block:'center'})}toast('নতুন পণ্যের নাম, দাম ও স্টক দিন')}}
 const closeScan=()=>stopScan();
-let AC;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?1600:320;g.gain.value=.12;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(ok?.08:.25))}catch(e){}
- try{navigator.vibrate&&navigator.vibrate(ok?50:[90,60,90])}catch(e){}}
+let AC;
+const SOUND_DEFAULT={volume:70,tone:'classic',enabled:true};
+function soundCfg(){return Object.assign({},SOUND_DEFAULT,db.scanSound||{})}
+function beep(ok){
+ const cfg=soundCfg();if(!cfg.enabled||cfg.volume<=0)return;
+ try{
+  AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+  const now=AC.currentTime,vol=Math.max(0,Math.min(100,+cfg.volume||0))/100;
+  const patterns={
+   classic:ok?[[1450,.09,0]]:[[380,.18,0]],
+   digital:ok?[[1050,.07,0],[1750,.08,.09]]:[[260,.12,0],[220,.16,.14]],
+   bell:ok?[[1900,.16,0]]:[[520,.22,0]],
+   soft:ok?[[900,.12,0]]:[[300,.18,0]]
+  };
+  (patterns[cfg.tone]||patterns.classic).forEach(([hz,dur,delay])=>{
+   const o=AC.createOscillator(),g=AC.createGain(),t=now+delay;
+   o.type=cfg.tone==='bell'?'sine':cfg.tone==='soft'?'triangle':'square';
+   o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(Math.max(.0001,.22*vol),t+.008);
+   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+  });
+ }catch(e){}
+ try{navigator.vibrate&&navigator.vibrate(ok?50:[90,60,90])}catch(e){}
+}
+function saveScanSound(){
+ const volume=+$('#scanVol').value,tone=$('#scanTone').value,enabled=$('#scanSoundOn').checked;
+ db.scanSound={volume,tone,enabled};save();
+ const v=$('#scanVolVal');if(v)v.textContent=volume+'%';
+ toast('স্ক্যান সাউন্ড সেটিংস সংরক্ষণ করা হয়েছে');beep(true);
+}
+function previewScanSound(){beep(true)}
+
 function setBc(id,v){const p=db.products.find(x=>x.id==id),c=v.trim(),o=c&&bcList({bc:c}).map(byBc).find(x=>x&&x!==p);if(o){toast('এই বারকোড "'+o.name+'" পণ্যে আছে');return shell()}p.bc=c;save();toast('বারকোড আপডেট হয়েছে')}
 /* USB/ব্লুটুথ হ্যান্ড স্ক্যানার: দ্রুত টাইপ + Enter */
 let KB='',KBT=0;document.addEventListener('keydown',e=>{const t=e.target;if(!me||/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const now=Date.now();
@@ -555,4 +594,4 @@ function shell(){const resume=SC.inline&&!!SC.stream;if(SC.stream)stopScan();if(
 
 </script>
 </body>
-</html
+</html>
